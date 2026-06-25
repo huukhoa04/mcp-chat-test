@@ -1,0 +1,23 @@
+[project]
+name = "mcp-chat-test"
+version = "0.1.0"
+description = "FastAPI LLM chat with dynamic MCP tool registration"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "sqlalchemy>=2.0",
+    "google-genai>=1.0",
+    "python-dotenv>=1.0",
+    "pydantic>=2.7",
+    "mcp>=1.28.0",
+]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]

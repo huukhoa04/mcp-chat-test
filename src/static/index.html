@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MCP Chat Test</title>
+<link rel="stylesheet" href="/static/css/main.css" />
+</head>
+<body>
+
+<!-- ── Left: Chat ───────────────────────────────────────── -->
+<div id="left" class="col">
+  <div class="panel-head">💬 Chat</div>
+  <div id="messages" class="panel-body"></div>
+  <div class="composer">
+    <input id="chatInput" placeholder="Ask something… e.g. which products are out of stock?" />
+    <button id="sendBtn">Send</button>
+  </div>
+</div>
+
+<!-- ── Right: Tools ─────────────────────────────────────── -->
+<div id="right" class="col">
+  <div class="tabs">
+    <div class="tab active" data-panel="tab-register">Register Tool</div>
+    <div class="tab"        data-panel="tab-tools">Registered Tools</div>
+  </div>
+
+  <!-- Tab: Register (two-column: form + schema reference) -->
+  <div id="tab-register" class="tab-panel active">
+    <div class="register-layout">
+
+      <!-- Form column -->
+      <div class="register-form panel-body">
+        <p class="hint">
+          Write a read-only Python function body. Available in scope:
+          <code>args</code>, <code>db</code> (read-only session), <code>select</code>,
+          and the models listed on the right. Must <code>return</code> a value.
+          Mutations (add / commit / delete / execute) are rejected.
+        </p>
+
+        <div class="field">
+          <label>Name</label>
+          <input id="fName" placeholder="e.g. out_of_stock" />
+        </div>
+
+        <div class="field">
+          <label>Description</label>
+          <input id="fDesc" placeholder="Short description for the chat model" />
+        </div>
+
+        <div class="field">
+          <label>Parameters</label>
+          <div id="paramList"></div>
+          <button class="ghost" id="addParamBtn" style="font-size:12px;padding:5px 10px">+ Add Parameter</button>
+        </div>
+
+        <div class="field">
+          <label>Response type</label>
+          <div class="field-row" style="align-items:center">
+            <select id="fResponseType" style="flex:0 0 auto;width:120px">
+              <option value="text">text</option>
+              <option value="table">table</option>
+              <option value="chart">chart</option>
+            </select>
+            <div id="chartTypeRow" style="display:none;flex:0 0 auto">
+              <select id="fChartType" style="width:110px">
+                <option value="bar">bar</option>
+                <option value="line">line</option>
+                <option value="pie">pie</option>
+                <option value="scatter">scatter</option>
+              </select>
+            </div>
+            <span class="hint" style="margin:0">Tells the UI how to render this tool's result.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Code (function body)</label>
+          <textarea id="fCode" class="code">rows = db.scalars(select(Product).where(Product.stock == 0)).all()
+return [{"name": p.name, "category": p.category, "price": p.price} for p in rows]</textarea>
+        </div>
+
+        <div class="row">
+          <button class="ghost" id="validateBtn">Validate</button>
+          <button id="registerBtn">Register</button>
+        </div>
+        <div id="formStatus" class="status"></div>
+      </div>
+
+      <!-- Schema reference column -->
+      <div class="schema-sidebar">
+        <div class="schema-sidebar-head">
+          <span>Available Models</span>
+          <span class="hint" style="margin:0;font-size:11px">Click a column name to insert</span>
+        </div>
+        <div class="schema-sidebar-body">
+          <div id="schemaPanel"></div>
+        </div>
+      </div>
+
+    </div><!-- /register-layout -->
+  </div>
+
+  <!-- Tab: Registered tools -->
+  <div id="tab-tools" class="tab-panel">
+    <div class="panel-body">
+      <div id="fnList"></div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="/static/js/main.js"></script>
+</body>
+</html>
